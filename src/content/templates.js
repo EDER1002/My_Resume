@@ -57,7 +57,7 @@ const tagList = (tags, label = 'Technologies') =>
 function renderHead(r, base) {
   const p = r.person;
   const title = `${p.name} — ${p.headline}`;
-  const description = `Interactive 3D resume of ${p.name}: Software Engineering student (${p.status}) and web developer from ${p.location}. Projects, skills, research, hackathons and certificates.`;
+  const description = `Interactive 3D resume of ${p.name}: Software Engineering student (${p.status}) focused on full-stack development, AI systems and developer tools. Open-source projects, experimental systems, research and certificates.`;
   const ogImage = `${r.site.url}${r.site.ogImage}`;
   const [firstName, ...rest] = p.name.split(' ');
   const jsonLd = {
@@ -227,6 +227,7 @@ function renderEducation(r) {
 }
 
 function renderProjects(r, base) {
+  let projectIndex = 0;
   const card = (p, i) => {
     const media = p.image
       ? `<img src="${base}${esc(p.image.src)}" alt="${esc(p.image.alt)}" width="960" height="600" loading="lazy" decoding="async" />`
@@ -241,7 +242,7 @@ function renderProjects(r, base) {
                 <p class="project-card__summary">${esc(p.summary)}</p>
                 ${p.details ? `<p class="project-card__details">${esc(p.details)}</p>` : ''}
                 ${tagList(p.tags)}
-                <div class="project-card__links">${p.links.map((l) => externalLink(l, base)).join('')}</div>
+                <div class="project-card__links">${p.links.length ? p.links.map((l) => externalLink(l, base)).join('') : '<span class="project-card__local">Local R&amp;D · No public repository linked</span>'}</div>
               </div>
             </div>
           </article>`;
@@ -249,9 +250,15 @@ function renderProjects(r, base) {
   return `
     <section id="projects" class="section projects" data-section="projects" aria-labelledby="projects-title">
       <div class="container">
-        ${sectionHead(3, 'Projects', 'Things I have built', 'projects-title')}
-        <div class="projects__grid">${r.projects.map(card).join('')}
-        </div>
+        ${sectionHead(3, 'Projects', 'Software, AI & developer systems', 'projects-title')}
+        ${[
+          { id: 'featured', title: 'Selected projects', intro: 'Open-source tools and full-stack systems.', match: (p) => p.group === 'featured' },
+          { id: 'lab', title: 'Experimental systems / R&D', intro: 'Local prototypes and engineering experiments. No public repository or production deployment is implied.', match: (p) => p.group === 'lab' },
+          { id: 'more', title: 'More projects', intro: 'Web applications, browser extensions and earlier projects.', match: (p) => !p.group },
+        ].map((group) => `<section class="projects__group" aria-labelledby="projects-${group.id}">
+          <header class="projects__group-head"><h3 id="projects-${group.id}">${esc(group.title)}</h3><p>${esc(group.intro)}</p></header>
+          <div class="projects__grid">${r.projects.filter(group.match).map((p) => card(p, projectIndex++)).join('')}</div>
+        </section>`).join('')}
       </div>
     </section>`;
 }

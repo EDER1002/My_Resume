@@ -1,8 +1,8 @@
 {
   "name": "my-resume",
   "private": true,
-  "version": "1.0.0",
-  "description": "Animated 3D resume of Eder Rosadas De Oliveira Barrera — Software Engineering Student & Web Developer.",
+  "version": "1.1.0",
+  "description": "Interactive 3D resume \u2014 software engineering, AI systems and developer tools.",
   "type": "module",
   "license": "GPL-2.0-only",
   "engines": {
@@ -12,7 +12,8 @@
     "dev": "vite",
     "build": "npm run resume:pdf && vite build",
     "preview": "vite preview",
-    "resume:pdf": "node scripts/build-resume-pdf.mjs"
+    "resume:pdf": "node scripts/build-resume-pdf.mjs",
+    "test": "node --test tests/portfolio.test.mjs"
   },
   "dependencies": {
     "gsap": "3.15.0",

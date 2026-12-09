@@ -496,6 +496,29 @@
 /* ==========================================================================
    Projects
    ========================================================================== */
+.projects__group + .projects__group {
+  margin-top: clamp(42px, 7vw, 88px);
+}
+.projects__group-head {
+  margin-bottom: 20px;
+  padding-left: 16px;
+  border-left: 2px solid var(--cyan);
+}
+.projects__group-head h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  line-height: 1.4;
+}
+.projects__group-head p {
+  color: var(--muted);
+  font-size: .9rem;
+  margin-top: 6px;
+}
+.project-card__local {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: .75rem;
+}
 .projects__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

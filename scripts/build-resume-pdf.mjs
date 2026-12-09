@@ -55,7 +55,7 @@ function render(doc, s) {
   // ---------------- Header ----------------
   doc.font('Helvetica-Bold').fontSize(19 * s).fillColor(INK).text(p.name.toUpperCase(), left, MARGIN.top, { width });
   doc.moveDown(0.15 * s);
-  doc.font('Helvetica').fontSize(10.8 * s).fillColor(ACCENT).text(`Software Engineering Student (6th semester) · Web Developer`, { width });
+  doc.font('Helvetica').fontSize(10.8 * s).fillColor(ACCENT).text(p.headline, { width });
   doc.moveDown(0.2 * s);
 
   // Two plain contact lines (no icons, no columns) so ATS parsers pick them up
@@ -144,8 +144,8 @@ function build(scale, stream) {
     info: {
       Title: `${resume.person.name} — Resume`,
       Author: resume.person.name,
-      Subject: 'Software Engineering Student · Web Developer',
-      Keywords: 'software engineering, web developer, JavaScript, Python, Java, SQL, resume',
+      Subject: resume.person.headline,
+      Keywords: 'software engineering, AI systems, developer tools, MCP, TypeScript, Python, Java, SQL, resume',
       CreationDate: new Date(Date.UTC(resume.site.year, 0, 1)),
     },
     pdfVersion: '1.7',

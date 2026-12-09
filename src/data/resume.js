@@ -28,7 +28,7 @@ export const resume = {
     secondLine: 'De Oliveira Barrera',
     initial: 'E',
     monogram: 'ER',
-    headline: 'Software Engineering Student · Web Developer',
+    headline: 'Software Engineering Student · AI Systems & Developer Tools',
     status: '6th semester at UDES',
     location: 'Bucaramanga, Colombia',
     email: 'ederrosadas1002@gmail.com',
@@ -44,9 +44,9 @@ export const resume = {
   },
 
   about: {
-    tagline: 'From the user interface to the server logic and the database.',
+    tagline: 'From full-stack applications to intelligent developer tools.',
     paragraphs: [
-      'Sixth-semester Software Engineering student at Universidad de Santander (UDES), focused on web development: building complete applications from the user interface to the server logic and the database.',
+      'Sixth-semester Software Engineering student at Universidad de Santander (UDES), building full-stack applications and exploring AI agents, Model Context Protocol (MCP), developer tooling and automation. My recent work includes terminal interfaces, context-efficient skill discovery and local systems experimentation.',
       'Member of the BIGATIC research group (semillero de investigación). Participant in several hackathons, solving real problems in teams under time pressure. Trained during vacations through Talento Tech (Colombian Ministry of ICT) bootcamps in Artificial Intelligence, Data Analysis and Programming.',
       'Organized, autonomous and results-oriented: I set clear priorities, review details before delivering and see through what I start. English B1 certified by Cambridge.',
     ],
@@ -82,7 +82,56 @@ export const resume = {
 
   projects: [
     {
+      name: 'Lot Map for OpenCode',
+      group: 'featured',
+      kind: 'AI developer tooling · Open-source adaptation',
+      status: 'v0.1.3',
+      short: 'OpenCode adaptation of Lot Map: terminal visualization of agent, MCP tool and session activity; memory-provider compatibility with ai-memory, Graphify and Obsidian.',
+      summary: 'Terminal-based visualization of OpenCode agent activity, MCP tools and session events, adapted from Aleksei Volodin’s original Lot Map project.',
+      details: 'My OpenCode adaptation adds integration and activity visualization for the OpenCode ecosystem. Release v0.1.3 adds memory-provider compatibility for ai-memory, Graphify and Obsidian, with a regression test. MIT-licensed; original project credited to Aleksei Volodin.',
+      tags: ['TypeScript', 'OpenCode', 'MCP', 'Terminal UI', 'AI agents'],
+      image: { src: 'images/projects/lot-map-architecture.svg', alt: 'Conceptual architecture: OpenCode events and MCP providers feed a terminal visualization' },
+      links: [
+        { label: 'Repository', url: 'https://github.com/EDER1002/lot-map-opencode' },
+        { label: 'Release v0.1.3', url: 'https://github.com/EDER1002/lot-map-opencode/releases/tag/v0.1.3' },
+      ],
+    },
+    {
+      name: 'MCP Wayland Vision',
+      group: 'lab',
+      pdf: false,
+      kind: 'Local R&D · Desktop automation safety',
+      summary: 'Experimental MCP server for Wayland desktop inventory and controlled visual workflows on Linux.',
+      details: 'Built around session guards and explicit permissions. Work includes local image processing and isolated headless Sway validation. Personal desktop interaction remains disabled by policy; the laboratory is separate from the personal session.',
+      tags: ['MCP', 'Node.js', 'Wayland', 'Sway', 'Linux', 'Security'],
+      image: { src: 'images/projects/wayland-architecture.svg', alt: 'Conceptual architecture: MCP requests pass through session and policy guards before an isolated Wayland laboratory' },
+      links: [],
+    },
+    {
+      name: 'Skill Router Adaptive',
+      group: 'lab',
+      pdf: false,
+      kind: 'Local R&D · AI context engineering',
+      summary: 'Experimental OpenCode skill discovery and routing system that selects relevant capabilities instead of loading an entire catalogue into context.',
+      details: 'A catalogue of 314 skills, relevance-based recommendations, native skill activation and isolated sandbox testing. Functional tests verified recommendation and activation; full comparative performance benchmarking is not claimed.',
+      tags: ['OpenCode', 'TypeScript', 'Python', 'Skill routing', 'Context engineering', 'Testing'],
+      image: { src: 'images/projects/router-architecture.svg', alt: 'Conceptual architecture: task, skill catalogue, recommendation and native activation' },
+      links: [],
+    },
+    {
+      name: 'OmniBrowser Swarm',
+      group: 'lab',
+      pdf: false,
+      kind: 'Local prototype · Multi-agent orchestration',
+      summary: 'Experimental architecture for coordinating specialist agents across browser-based research and development workflows.',
+      details: 'The configured prototype defines 46 specialties with three identities each (138 configured identities), bounded parallelism and isolated headless browser workflows. Configuration and tool checks were exercised; end-to-end autonomous missions are not claimed as production-ready.',
+      tags: ['MCP', 'AI agents', 'Browser automation', 'Chromium', 'Orchestration'],
+      image: { src: 'images/projects/swarm-architecture.svg', alt: 'Conceptual architecture: mission orchestration routes bounded tasks to specialist agents and an isolated browser' },
+      links: [],
+    },
+    {
       name: 'UDES FoodPass',
+      group: 'featured',
       kind: 'Full-stack web app · Software Design I',
       // `short` is used in the one-page PDF; the site shows summary + details
       short:
@@ -113,6 +162,7 @@ export const resume = {
     },
     {
       name: 'UDES Seismograph',
+      group: 'featured',
       kind: 'IoT · Real-time web system',
       short:
         'ESP32 + MPU6050 sensor streaming to a Node.js server (Socket.IO, SQLite) and a React dashboard with a live chart, 3D globe and SMS alerts.',
@@ -126,6 +176,7 @@ export const resume = {
     },
     {
       name: 'PHP-SEC',
+      group: 'featured',
       kind: 'Security tool · Open source',
       short:
         'Standard-library Python scanner for PHP code (SQLi, XSS, SSRF, LFI/RFI…) and live URLs (headers, cookies, CSRF, exposed files) with JSON output; CI on Linux, Windows and macOS.',
@@ -139,6 +190,7 @@ export const resume = {
     },
     {
       name: 'YTM Ad Skipper',
+      pdf: false,
       kind: 'Firefox extension · Open source',
       summary:
         'Firefox extension that skips YouTube Music ads, falling back to reloading or skipping the track. Open source with a step-by-step README.',
@@ -150,6 +202,7 @@ export const resume = {
     },
     {
       name: 'Trivia Colombia',
+      pdf: false,
       kind: 'Quiz web game · Team project',
       summary:
         'Full-stack quiz web game about Colombia, built as a team project for the Full Stack Development course at UDES.',
@@ -177,20 +230,21 @@ export const resume = {
 
   skills: {
     groups: [
-      { name: 'Frontend', items: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Bootstrap'] },
+      { name: 'Frontend', items: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Bootstrap', 'Three.js'] },
       { name: 'Backend & languages', items: ['Java', 'Python', 'JavaScript', 'Node.js', 'Express'] },
       { name: 'Databases', items: ['SQL', 'MySQL', 'PostgreSQL (relational)', 'Supabase', 'NoSQL (non-relational)'] },
       {
         name: 'Data & AI',
         items: ['Python data libraries', 'Data analysis', 'Unsupervised ML (clustering)', 'Algorithms: Minimax, greedy'],
       },
-      { name: 'Tools', items: ['Git', 'GitHub', 'GitHub Actions', 'Docker', 'Vercel', 'Linux (Arch Linux)'] },
+      { name: 'AI systems & tooling', items: ['MCP', 'OpenCode', 'AI agents', 'Skill routing', 'Browser automation'] },
+      { name: 'Tools', items: ['Git', 'GitHub', 'GitHub Actions', 'Docker', 'Vercel', 'Linux (Arch Linux)', 'Hyprland', 'Playwright'] },
     ],
     // Labels floating in the draggable 3D sphere (no levels or percentages on purpose).
     cloud: [
       'HTML5', 'CSS3', 'JavaScript', 'React', 'Bootstrap', 'Java', 'Python', 'Node.js', 'SQL', 'MySQL', 'PostgreSQL', 'Supabase', 'NoSQL', 'Docker',
       'Git', 'GitHub', 'Linux', 'Arch Linux', 'Data Analysis', 'Clustering', 'Unsupervised ML',
-      'Minimax', 'Greedy Algorithms', 'Python Data Libs',
+      'Minimax', 'Greedy Algorithms', 'Python Data Libs', 'TypeScript', 'Three.js', 'MCP', 'OpenCode', 'AI Agents', 'Skill Routing', 'Playwright', 'Hyprland',
     ],
     soft: [
       'Organization', 'Attention to detail', 'Initiative', 'Results orientation',

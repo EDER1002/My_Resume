@@ -28,6 +28,8 @@ jobs:
 
       - run: npm ci
 
+      - run: npm test
+
       # Regenerates the ATS PDF from src/data/resume.js, then builds the site into dist/
       - run: npm run build
 

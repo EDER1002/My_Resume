@@ -1,6 +1,6 @@
 # My_Resume — Eder Rosadas De Oliveira Barrera
 
-Interactive, animated 3D resume of **Eder Rosadas De Oliveira Barrera**, Software Engineering student (6th semester, UDES) and web developer from Bucaramanga, Colombia.
+Interactive, animated 3D resume of **Eder Rosadas De Oliveira Barrera**, Software Engineering student (6th semester, UDES) focused on AI systems, developer tools and full-stack development.
 
 **Live site:** https://eder1002.github.io/My_Resume/ · **Printable CV:** [`public/Eder_Rosadas_Resume.pdf`](public/Eder_Rosadas_Resume.pdf)
 
@@ -18,6 +18,15 @@ A single fixed WebGL canvas sits behind the page. As you scroll, the camera trav
 | Hosting | GitHub Pages via GitHub Actions |
 
 Every 3D object is procedural (geometry and shaders written in code). No `.glb` models or external textures are used.
+
+### Portfolio update
+
+- Lot Map for OpenCode v0.1.3: public open-source adaptation, with original attribution and release link.
+- Experimental systems: MCP Wayland Vision, Skill Router Adaptive and OmniBrowser Swarm, explicitly identified as local R&D without unverified repository links.
+- Existing projects retained, grouped by selected systems, R&D and additional projects.
+- Architecture illustrations are conceptual, not application screenshots.
+- The printable resume prioritizes selected projects. `npm run build` regenerates it from the updated data before deployment.
+- Run `npm test` to validate static HTML, project links, assets and portfolio data.
 
 ### Features
 
@@ -49,6 +58,7 @@ Open the URL Vite prints (it ends in `/My_Resume/`, for example http://localhost
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Development server with hot reload |
+| `npm test` | Validate project data, local assets and static HTML |
 | `npm run build` | Regenerates the PDF and builds the production site into `dist/` |
 | `npm run preview` | Serves the production build locally |
 | `npm run resume:pdf` | Regenerates `public/Eder_Rosadas_Resume.pdf` only |
